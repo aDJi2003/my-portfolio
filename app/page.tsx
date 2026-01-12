@@ -201,7 +201,8 @@ export default function Home() {
               <p className="text-slate-400 leading-relaxed mb-6">
                 {personalInfo.about}
               </p>
-              <div className="flex gap-2">
+              
+              <div className="flex flex-wrap gap-2">
                 <span className="px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-lg text-xs font-mono border border-cyan-500/20">
                   #DataEngineering
                 </span>
