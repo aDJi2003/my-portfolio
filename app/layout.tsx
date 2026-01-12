@@ -4,10 +4,7 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
-// GANTI URL INI dengan domain asli kamu nanti (misal: https://adjidharmawan.com)
-const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL 
-  ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` 
-  : "http://localhost:3000";
+const baseUrl = "https://adjidi.my.id";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
