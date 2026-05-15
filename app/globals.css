@@ -1,47 +1,130 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --animate-blob: blob 7s infinite;
-  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+/* ═══════════════════════════════════════
+   PERSONA 5 — GLOBAL STYLES
+   ═══════════════════════════════════════ */
 
-  @keyframes blob {
-    0% { transform: translate(0px, 0px) scale(1); }
-    33% { transform: translate(30px, -50px) scale(1.1); }
-    66% { transform: translate(-20px, 20px) scale(0.9); }
-    100% { transform: translate(0px, 0px) scale(1); }
-  }
-  
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+
+* {
+  cursor: none !important;
 }
 
-/* Base Configuration */
-:root {
-  --background: #09090b; 
-  --foreground: #fafafa; 
+::selection {
+  background: rgba(255, 0, 0, 0.35);
+  color: white;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  overflow-x: hidden;
-  /* Font default biar ga Times New Roman kalau loading */
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #ff0000; }
+::-webkit-scrollbar-thumb:hover { background: #cc0000; }
+
+/* ═══════════════════════════════════════
+   PERSONA 5 — CLIP PATHS
+   ═══════════════════════════════════════ */
+
+.p5-cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%); }
+.p5-cut-sm { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+.p5-tag { clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); }
+.p5-btn { clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
+
+/* ═══════════════════════════════════════
+   PERSONA 5 — TEXT EFFECTS
+   ═══════════════════════════════════════ */
+
+.p5-shadow { text-shadow: 4px 4px 0 rgba(255,0,0,0.15), -1px -1px 0 rgba(255,0,0,0.05); }
+.p5-shadow-hard { text-shadow: 3px 3px 0 #FF0000; }
+
+/* ═══════════════════════════════════════
+   PERSONA 5 — ANIMATED BACKGROUNDS
+   ═══════════════════════════════════════ */
+
+.p5-diagonal-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.02) 10px,
+    rgba(255, 255, 255, 0.02) 20px
+  );
+  animation: diagonalSlide 20s linear infinite;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+.p5-halftone {
+  background-image: radial-gradient(circle, rgba(255,0,0,0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
-::-webkit-scrollbar-track {
-  background: #09090b;
+
+.p5-red-halftone {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.15) 1px, transparent 1px);
+  background-size: 12px 12px;
 }
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
+
+@keyframes diagonalSlide {
+  0% { background-position: 0 0; }
+  100% { background-position: 80px 80px; }
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+
+/* ═══════════════════════════════════════
+   PERSONA 5 — HOVER EFFECTS
+   ═══════════════════════════════════════ */
+
+.p5-hover-flash {
+  position: relative;
+  overflow: hidden;
+}
+.p5-hover-flash::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -120%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,0,0,0.12), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+.p5-hover-flash:hover::after {
+  left: 140%;
+}
+
+/* ═══════════════════════════════════════
+   PERSONA 5 — BORDER ANIMATIONS
+   ═══════════════════════════════════════ */
+
+.p5-border-glow {
+  position: relative;
+}
+.p5-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.p5-border-glow:hover::before {
+  border-color: rgba(255, 0, 0, 0.5);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .p5-shadow { text-shadow: 2px 2px 0 rgba(255,0,0,0.1); }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 6s linear infinite;
+  display: inline-flex;
+  width: max-content;
 }
