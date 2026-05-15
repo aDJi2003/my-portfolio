@@ -1,36 +1,208 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎭 Adji Dharmawan Indrianto — Personal Portfolio
 
-## Getting Started
+> *"The Phantom Thieves will steal your heart."*
 
-First, run the development server:
+A Persona 5-themed personal portfolio website built for **Adji Dharmawan Indrianto**, an AI Engineer specializing in Generative AI, Computer Vision, and predictive modeling.
+
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38bdf8?style=flat-square&logo=tailwindcss)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-ff0055?style=flat-square&logo=framer)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?style=flat-square&logo=vercel)
+
+---
+
+## ✨ Features
+
+- **Persona 5-themed UI** — Red/black aesthetic with clip-path trapezoids, halftone patterns, diagonal stripes, and P5-style animations
+- **Animated Custom Cursor** — 30-frame animated dagger cursor extracted from a `.ani` file, rendered via sprite sheet
+- **Morgana Chatbot** — Interactive AI chatbot powered by Claude API, styled as Morgana the navigator from Persona 5
+- **BGM Music Player** — Persona 5-inspired music player with equalizer animation, progress bar, and volume control
+- **Loading Screen** — P5-style intro animation with eye mask reveal
+- **Sound Effects** — Web Audio API synthesized UI sounds (hover, click, open, close, rip, type, send, receive)
+- **Section Dividers** — Animated eye and monster reveal dividers with paper-rip sound effect
+- **Certificate Modal** — Clickable certification cards with full-screen image preview
+- **Award Modal** — Clickable battle result cards with image popup
+- **Responsive Design** — Mobile-friendly with animated hamburger menu
+
+---
+
+## 🗂️ Project Structure
+
+```
+app/
+├── components/
+│   ├── effects/          # Dividers & visual effects
+│   │   ├── AllOutAttackDivider.tsx
+│   │   ├── AnimatedSlashes.tsx
+│   │   ├── EyeRevealDivider.tsx
+│   │   ├── EyeRevealDividerFlip.tsx
+│   │   ├── MonsterRevealDivider.tsx
+│   │   └── StatCounter.tsx
+│   ├── layout/           # Navbar, section headers, icons
+│   │   ├── Navbar.tsx
+│   │   ├── SectionHeader.tsx
+│   │   └── ValueIcon.tsx
+│   ├── sections/         # Page sections
+│   │   ├── AboutSection.tsx
+│   │   ├── AwardsSection.tsx
+│   │   ├── ContactSection.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── JourneySection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── PublicationsSection.tsx
+│   │   ├── StatsSection.tsx
+│   │   └── ValueSection.tsx
+│   ├── svg/              # Inline SVG components
+│   │   ├── P5EyeMask.tsx
+│   │   ├── P5Star.tsx
+│   │   ├── PhantomMask.tsx
+│   │   ├── RedSlash.tsx
+│   │   └── TarotPattern.tsx
+│   └── ui/               # Interactive UI components
+│       ├── CustomCursor.tsx
+│       ├── LoadingScreen.tsx
+│       ├── MorganaMascot.tsx
+│       └── MusicPlayer.tsx
+├── data/
+│   └── portfolio.ts      # All content data (projects, skills, journey, etc.)
+├── hooks/
+│   ├── useHoverSound.ts  # Per-element hover sound helper
+│   └── useP5Sound.ts     # Web Audio API sound effects
+├── api/
+│   └── chat/
+│       └── route.ts      # Claude API proxy route
+├── globals.css
+├── layout.tsx
+└── page.tsx              # Main page — composes all sections
+
+public/
+├── audio/                # Background music
+├── characters/           # Character art (Joker, Morgana, Makoto, Haru, etc.)
+├── cursor/               # Animated cursor sprite sheet
+├── decorations/          # Decorative assets (cityscape, title cards, etc.)
+├── dividers/             # Section divider images
+├── awards/               # Award photos
+├── certs/                # Certificate images
+├── logos/                # Issuer logos
+└── projects/             # Project screenshots
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+- Anthropic API key (for Morgana chatbot)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/aDJi2003/my-portfolio.git
+cd my-portfolio
+
+# Install dependencies
+npm install
+```
+
+### Environment Setup
+
+Create a `.env.local` file in the root directory:
+
+```env
+ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxxxx
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🔑 Key Technologies
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Technology | Purpose |
+|---|---|
+| **Next.js 15** | React framework with App Router |
+| **TypeScript** | Type safety |
+| **Tailwind CSS** | Utility-first styling |
+| **Framer Motion** | Animations & transitions |
+| **Claude API** | Morgana AI chatbot (via Anthropic) |
+| **Web Audio API** | Synthesized sound effects |
+| **Lucide React** | Icon library |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🤖 Morgana Chatbot
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The chatbot is powered by **Claude Sonnet** via Anthropic's API. It answers questions about Adji's skills, projects, experience, and availability — in character as Morgana from Persona 5.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The API key is kept secure server-side via a Next.js API route (`/app/api/chat/route.ts`), so it is never exposed to the browser.
+
+---
+
+## 🎵 BGM
+
+Place your background music file at:
+
+```
+public/audio/bgm.mp3
+```
+
+Music plays automatically after the first user interaction (browser autoplay policy). The player supports play/pause, seek, and volume control.
+
+---
+
+## 📝 Updating Content
+
+All portfolio content is centralized in a single file:
+
+```
+app/data/portfolio.ts
+```
+
+Update `personalInfo`, `projects`, `skills`, `journey`, `awards`, `certifications`, and `publications` to customize the portfolio.
+
+---
+
+## 🌐 Deployment
+
+This portfolio is deployed on **Vercel**. Every push to the `main` branch triggers an automatic deployment.
+
+To deploy manually:
+
+```bash
+npx vercel --prod
+```
+
+---
+
+## 📄 License
+
+This project is for personal portfolio use. All Persona 5 character artwork belongs to their respective owners (Atlus/Sega). The design is fan-inspired and not affiliated with Atlus or Sega.
+
+---
+
+<div align="center">
+  <p>Built with 🎭 by <strong>Adji Dharmawan Indrianto</strong></p>
+  <p>
+    <a href="https://github.com/aDJi2003">GitHub</a> ·
+    <a href="https://linkedin.com/in/adji-dharmawan-indrianto">LinkedIn</a> ·
+    <a href="mailto:adjidharmawan87@gmail.com">Email</a>
+  </p>
+</div>
