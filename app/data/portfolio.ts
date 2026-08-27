@@ -8,17 +8,17 @@ export const personalInfo = {
   headline:
     "AI Engineer specializing in Generative AI, Computer Vision, and predictive modeling. I build and deploy end-to-end AI-powered applications — from RAG-based chatbots and OCR pipelines to deep learning research systems.",
   about:
-    "Final-year Information Engineering student at Universitas Gadjah Mada. I architect production AI systems that solve real business problems — document intelligence, computer vision, and automated ML pipelines. Currently building AI infrastructure at Viktori Askara Teknologi Indonesia.",
+    "Recent Information Engineering graduate from Universitas Gadjah Mada, specializing in Generative AI, Computer Vision, and predictive modeling. I architect and deploy production AI systems that solve real business problems — from RAG-based document intelligence chatbots and automated OCR pipelines to deep learning research systems such as transformer-based drowsiness detection. My work spans the full lifecycle: research and experimentation through to end-to-end MLOps deployment with Docker, FastAPI, and cloud platforms. Along the way I've won multiple national machine learning and data science competitions, including 1st place at Alphathon 2026. I've built AI systems at PT PLN and Viktori Askara Teknologi Indonesia, and I'm joining MAP Active as an ML Engineer — driven by the goal of bridging cutting-edge research with tangible, real-world impact.",
   availability: {
-    status: "Open for Part-Time & Freelance",
-    detail: "Currently completing my final year at UGM. Available for part-time roles, freelance AI/ML projects, and research collaborations.",
+    status: "Open for Freelance & Research Collaborations",
+    detail: "Recently graduated from UGM and starting as an ML Engineer at MAP Active. Open to select freelance AI/ML projects and research collaborations.",
     startDate: "Immediately",
   },
   stats: [
     { label: "AI Projects Shipped", value: "10+" },
     { label: "Documents Processed/mo", value: "500+" },
     { label: "Model Accuracy (best)", value: "96%" },
-    { label: "Competition Wins", value: "3x" },
+    { label: "Competition Awards", value: "5x" },
   ],
   socials: {
     github: "https://github.com/aDJi2003",
@@ -51,6 +51,15 @@ export const valueProps = [
 
 export const publications = [
   {
+    title: "The Blueprint of LLM Fine-Tuning",
+    platform: "Medium",
+    date: "2026",
+    desc: "A comprehensive guide to modern LLM fine-tuning across two paradigms — the compute side (Full Fine-Tuning vs. PEFT methods like LoRA and QLoRA) and the objective side (SFT, RLHF, and DPO alignment) — balancing memory efficiency with human alignment.",
+    link: "https://adjidharmawanindrianto.medium.com/the-blueprint-of-llm-fine-tuning-9e3e15db2e78",
+    readTime: "4 min read",
+    image: "/medium/blueprint_llm_finetuning.png"
+  },
+  {
     title: "The Evolution of RAG: From Naive to GraphRAG",
     platform: "Medium",
     date: "2026",
@@ -68,60 +77,75 @@ export const publications = [
     readTime: "4 min read",
     image: "/medium/machine_learning_to_deep_learning.png"
   },
-  {
-    title: "Awakening the Giant: How We Tamed VideoMAEv2-Huge",
-    platform: "Medium",
-    date: "2026",
-    desc: "A deep dive into tackling driver drowsiness using Precision Temporal Chunking, Action-Level Reframing, and LoRA to efficiently fine-tune a 600M+ parameter model.",
-    link: "https://medium.com/@adjidharmawanindrianto/awakening-the-giant-how-we-tamed-videomaev2-huge-for-driver-drowsiness-detection-df55f6890c0b",
-    readTime: "4 min read",
-    image: "/medium/awakening_the_giant.png"
-  },
 ];
 
 export const skills = [
   {
-    name: "AI / ML Frameworks",
-    items: ["PyTorch", "TensorFlow", "Scikit-learn", "Keras", "HuggingFace", "LoRA"],
+    name: "Languages",
+    items: ["Python", "SQL", "JavaScript"],
   },
   {
-    name: "GenAI & NLP",
-    items: ["LangChain", "RAG", "Claude API", "Gemini API", "Prompt Engineering"],
+    name: "AI / ML & Deep Learning",
+    items: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "HuggingFace", "LoRA"],
   },
   {
-    name: "Computer Vision",
-    items: ["OpenCV", "MediaPipe", "VideoMAE", "YOLO", "OCR"],
+    name: "GenAI & LLM",
+    items: ["LangChain", "RAG", "Claude API", "Gemini API", "ChromaDB", "Prompt Engineering"],
   },
   {
-    name: "Data & MLOps",
-    items: ["Python", "SQL", "Docker", "GCP", "Power BI", "Pandas", "NumPy"],
+    name: "Computer Vision & OCR",
+    items: ["OpenCV", "MediaPipe", "VideoMAE", "Tesseract", "PaddleOCR", "PyMuPDF", "pdfplumber"],
+  },
+  {
+    name: "Data & Analytics",
+    items: ["Pandas", "NumPy", "Power BI", "Metabase", "Advanced Excel"],
+  },
+  {
+    name: "MLOps & Cloud",
+    items: ["Docker", "Git", "FastAPI", "GCP", "Firebase", "Linux"],
   },
 ];
 
 export const journey = [
   {
-    year: "Mar 2026 – Present",
-    title: "AI Engineer Intern",
-    organization: "Viktori Askara Teknologi Indonesia",
-    location: "South Jakarta",
-    desc: "Architected an end-to-end Document Intelligence Chatbot with RAG and double PII sanitization serving ~150 daily queries. Engineered automated OCR pipelines processing 500+ financial documents/month at 92% accuracy. Integrated Claude API for 50+ automated workflows weekly.",
-    tags: ["RAG", "LLM", "OCR", "Docker", "Claude API"],
+    year: "Sep 2026 - Present",
+    title: "Machine Learning Engineer",
+    organization: "MAP Active",
+    location: "Central Jakarta, Jakarta",
+    desc: "Incoming ML Engineer role focused on building and deploying production machine learning and LLM-powered systems on enterprise cloud AI platforms, including Microsoft Azure AI Foundry and AWS Bedrock.",
+    tags: ["Azure AI Foundry", "AWS Bedrock", "LLMOps", "Cloud", "Python"],
   },
   {
-    year: "Feb 2026",
-    title: "Machine Learning Engineer Intern",
-    organization: "Elevvo Pathways",
-    location: "Cairo, Egypt (Virtual)",
-    desc: "Built traffic sign recognition CNN achieving 96% accuracy on GTSRB. Engineered music genre classification with MFCCs and deep learning at 82% accuracy. Developed loan approval ML pipeline with SMOTE achieving 85% F1-score.",
-    tags: ["CNN", "Transfer Learning", "SMOTE", "TensorFlow"],
+    year: "Jul 2026 – Aug 2026",
+    title: "AI Engineer Intern",
+    organization: "PT PLN (Persero)",
+    location: "Sleman, Yogyakarta",
+    desc: "Engineered a comprehensive Decision Support System (DSS) consolidating multi-domain datasets — sales, subsidies, compensations, and voltage drops — reducing executive reporting time by an estimated 40%. Architected and integrated a Generative AI-powered chatbot into the DSS dashboard to answer complex ad-hoc analytical queries, cutting manual data-gathering requests by 30%.",
+    tags: ["Generative AI", "Chatbot", "DSS", "Data Analytics"],
+  },
+  {
+    year: "Jul 2026",
+    title: "Data Science Mentor",
+    organization: "KOMASTAGAMA",
+    location: "Sleman, Yogyakarta",
+    desc: "Mentored multiple student teams for the BDC Satria Data 2026 competition, guiding them through a robust 3-class waste image classification pipeline that achieved an F1-Macro Score of ~0.995. The solution strictly prevents data leakage via pHash deduplication and StratifiedGroupKFold, and leverages an ensemble of frozen Vision Transformers (PE-Core Gigantic and SigLIP2) paired with custom PyTorch MLP heads. Rigorous Nested Cross-Validation and Weighted Softmax Averaging guarantee a stable, honest, and overfitting-free model evaluation.",
+    tags: ["Computer Vision", "Vision Transformers", "PyTorch"],
+  },
+  {
+    year: "Mar 2026 – May 2026",
+    title: "AI Engineer Intern",
+    organization: "Viktori Askara Teknologi Indonesia",
+    location: "South Jakarta, Jakarta",
+    desc: "Architected and deployed an end-to-end Document Intelligence Chatbot using RAG with optimized LLM inference, serving ~150 daily internal queries and reducing document retrieval time by 35%. Implemented a double-layer PII sanitization pipeline for 100% data privacy compliance, and engineered an automated OCR pipeline processing 500+ financial documents/month at 92% accuracy — accelerating credit assessment by 40%.",
+    tags: ["RAG", "LLM", "OCR", "Docker", "PII Sanitization"],
   },
   {
     year: "Dec 2024 – Jan 2025",
     title: "Data Analyst Intern",
     organization: "PT Berkah Investasi Teknologi",
     location: "Sleman, Yogyakarta",
-    desc: "Built BI dashboards integrating Google Analytics data, reducing manual reporting by 40%. Optimized SQL queries reducing execution time by 60%. Processed 10,000+ row datasets with automated cleaning workflows.",
-    tags: ["Power BI", "SQL", "Analytics", "Metabase"],
+    desc: "Built dynamic BI dashboards in Power BI and Metabase, integrating Google Analytics to monitor web traffic and financial KPIs, cutting manual reporting time by 40%. Processed 10,000+ rows of financial data with Advanced Excel (Power Query, Power Pivot) and SQL, and optimized production Metabase queries to reduce execution time by 60%.",
+    tags: ["Power BI", "SQL", "Metabase", "Analytics"],
   },
 ];
 
@@ -198,35 +222,43 @@ export type AwardItem = {
 };
 
 export const awards = [
-  { 
-    title: "1st Place — Alphathon 2026", 
-    event: "Data Science Indonesia & WorldQuant Brain", 
-    year: "2026", 
-    desc: "Won the national alphathon competition...",
+  {
+    title: "1st Place — Alphathon 2026",
+    event: "Data Science Indonesia & WorldQuant Brain",
+    year: "2026",
+    desc: "Won the national alphathon by building 'alphas' — mathematical models that predict stock price movements — on WorldQuant's BRAIN platform, using historical market data and predefined operators to construct and backtest quantitative equity strategies.",
     image: "/awards/data_science_alphathon.png",
     rank: 1,
   },
-  { 
-    title: "1st Place — ML Competition Data Slayer 3.0", 
-    event: "Telkom University Purwokerto", 
-    year: "2025", 
-    desc: "First place in machine learning competition...",
+  {
+    title: "1st Place — ML Competition Data Slayer 3.0",
+    event: "Telkom University Purwokerto",
+    year: "2025",
+    desc: "First place for developing a real-time driver drowsiness detection model, classifying signs of fatigue from live input to support road-safety applications.",
     image: "/awards/data_science_data_slayer.png",
     rank: 1,
   },
-  { 
-    title: "1st Place — Data Science Competition", 
-    event: "TETI Programming Week – UGM", 
-    year: "2025", 
-    desc: "Won the data science competition...",
+  {
+    title: "1st Place — Data Science Competition",
+    event: "TETI Programming Week – UGM",
+    year: "2025",
+    desc: "Won the competition with a network-traffic classification model that detects whether traffic belongs to a botnet, supporting cybersecurity threat detection.",
     image: "/awards/data_science_tpw.png",
     rank: 1,
   },
-  { 
-    title: "Finalist — Student Digital Innovation", 
-    event: "Kemendikbudristek RI", 
-    year: "2025", 
-    desc: "National finalist...",
+  {
+    title: "3rd Place — Data Science Competition",
+    event: "Informatics Festival 2026 – Universitas PGRI Semarang",
+    year: "2026",
+    desc: "Third place for a predictive model that estimates an MSME's (UMKM) likelihood of success based on key business factors.",
+    image: "/awards/data_science_if.png",
+    rank: 3,
+  },
+  {
+    title: "Finalist — Student Digital Innovation",
+    event: "Kemendikbudristek RI",
+    year: "2025",
+    desc: "National finalist for a VR-based disaster-preparedness learning app, enhanced with an integrated chatbot to guide users through natural-disaster education.",
     image: "/awards/finalist_lidm.png",
   },
 ];

@@ -51,7 +51,7 @@ export const AboutSection = () => (
                   style={{ clipPath: "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)" }} /> EDUCATION
               </div>
               <h4 className="text-white font-bold">Universitas Gadjah Mada</h4>
-              <p className="text-white/40 text-sm">B.Eng. Information Engineering • GPA: 3.68/4.00</p>
+              <p className="text-white/40 text-sm">B.Eng. Information Engineering • GPA: 3.69/4.00</p>
               <p className="text-white/25 text-xs mt-1">
                 Coursework: AI, Data Engineering, Cloud Computing, Algorithms
               </p>
