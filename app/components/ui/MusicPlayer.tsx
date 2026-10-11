@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { P5Star } from "@/app/components/svg/P5Star";
+import { bgm } from "@/app/data/portfolio";
 
 export const MusicPlayer = ({
   soundSelect,
@@ -19,23 +20,30 @@ export const MusicPlayer = ({
   const [loaded, setLoaded] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  useEffect(() => {
-    const audio = new Audio("/audio/bgm.mp3");
+  // The track is only fetched once the visitor actually asks for music, so a
+  // first visit never pays for 3.4 MB of audio it may not want.
+  const ensureAudio = () => {
+    if (audioRef.current) return audioRef.current;
+    const audio = new Audio(bgm.src);
     audio.loop = true;
+    audio.preload = "metadata";
     audio.volume = volume;
-    audioRef.current = audio;
-
     audio.addEventListener("loadedmetadata", () => {
       setDuration(audio.duration);
       setLoaded(true);
     });
-    audio.addEventListener("timeupdate", () => {
-      setCurrentTime(audio.currentTime);
-    });
+    audio.addEventListener("timeupdate", () => setCurrentTime(audio.currentTime));
+    audioRef.current = audio;
+    return audio;
+  };
 
+  useEffect(() => {
     return () => {
-      audio.pause();
-      audio.src = "";
+      const audio = audioRef.current;
+      if (audio) {
+        audio.pause();
+        audio.src = "";
+      }
     };
   }, []);
 
@@ -46,14 +54,14 @@ export const MusicPlayer = ({
   }, [volume]);
 
   const togglePlay = () => {
-    if (!audioRef.current) return;
     soundSelect();
+    const audio = ensureAudio();
     if (playing) {
-      audioRef.current.pause();
+      audio.pause();
+      setPlaying(false);
     } else {
-      audioRef.current.play().catch(() => {});
+      void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
     }
-    setPlaying(!playing);
   };
 
   const formatTime = (sec: number) => {
@@ -82,7 +90,7 @@ export const MusicPlayer = ({
             transition={{ type: "spring", damping: 24, stiffness: 280 }}
             className="w-[280px] bg-black border-2 border-white/20 overflow-hidden"
           >
-            {/* Header trapesium */}
+            {/* Trapezoid header */}
             <div className="relative h-10 flex-shrink-0">
               <div
                 className="absolute inset-0 bg-p5-red"
@@ -122,14 +130,15 @@ export const MusicPlayer = ({
                     setExpanded(false);
                   }}
                   onMouseEnter={() => soundHover()}
+                  aria-label="Collapse music player"
                   className="text-white/60 hover:text-white transition-colors cursor-pointer"
                 >
-                  <X size={14} />
+                  <X size={14} aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Garis dekorasi */}
+            {/* Decorative rule */}
             <div className="flex h-[2px]">
               <div className="flex-1 bg-white/80" />
               <div className="w-6 bg-p5-red" />
@@ -158,27 +167,27 @@ export const MusicPlayer = ({
                   </motion.div>
                 </div>
                 <div className="flex-1 min-w-0">
-                  {/* Scrolling track name — infinite seamless marquee */}
+                  {/* Scrolling track name - infinite seamless marquee */}
                   <div className="overflow-hidden">
                     {playing ? (
                       <div className="animate-marquee">
                         <span className="text-white text-xs font-black uppercase tracking-wide font-bebas pr-12">
-                          Midnight Masquerade
+                          {bgm.title}
                         </span>
-                        <span className="text-white text-xs font-black uppercase tracking-wide font-bebas pr-12">
-                          Midnight Masquerade
+                        <span aria-hidden="true" className="text-white text-xs font-black uppercase tracking-wide font-bebas pr-12">
+                          {bgm.title}
                         </span>
                       </div>
                     ) : (
                       <span className="text-white text-xs font-black uppercase tracking-wide font-bebas">
-                        Midnight Masquerade
+                        {bgm.title}
                       </span>
                     )}
                   </div>
-                  <div className="text-white/30 text-[9px] uppercase tracking-widest mt-0.5">
+                  <div className="text-white/60 text-[9px] uppercase tracking-widest mt-0.5">
                     {loaded
                       ? formatTime(currentTime) + " / " + formatTime(duration)
-                      : "Loading..."}
+                      : "Press play to load"}
                   </div>
                 </div>
               </div>
@@ -208,32 +217,28 @@ export const MusicPlayer = ({
               <div className="flex items-center justify-between mb-4">
                 {/* Volume */}
                 <div className="flex items-center gap-2 flex-1">
-                  <span className="text-white/30 text-[9px] font-bold uppercase tracking-wider">
+                  <span className="text-white/60 text-[9px] font-bold uppercase tracking-wider">
                     VOL
                   </span>
-                  <div
-                    className="flex-1 relative h-[3px] bg-white/10 cursor-pointer"
-                    onClick={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const pct = Math.max(
-                        0,
-                        Math.min(1, (e.clientX - rect.left) / rect.width),
-                      );
-                      setVolume(pct);
-                    }}
-                  >
-                    <div
-                      className="absolute top-0 left-0 h-full bg-white/40"
-                      style={{ width: `${volume * 100}%` }}
-                    />
-                  </div>
+                  <label htmlFor="bgm-volume" className="sr-only">
+                    Music volume
+                  </label>
+                  <input
+                    id="bgm-volume"
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={Math.round(volume * 100)}
+                    onChange={(e) => setVolume(Number(e.target.value) / 100)}
+                    className="flex-1 h-[3px] accent-p5-red cursor-pointer"
+                  />
                 </div>
 
                 {/* Play/Pause button */}
                 <button
                   onClick={togglePlay}
                   onMouseEnter={() => soundHover()}
-                  disabled={!loaded}
+                  aria-label={playing ? "Pause background music" : "Play background music"}
                   className="ml-4 w-10 h-10 bg-p5-red flex items-center justify-center hover:bg-white group transition-colors disabled:opacity-30 cursor-pointer flex-shrink-0"
                   style={{
                     clipPath: "polygon(10% 0, 100% 0, 90% 100%, 0 100%)",
@@ -280,7 +285,7 @@ export const MusicPlayer = ({
             </div>
           </motion.div>
         ) : (
-          /* ── COLLAPSED — mini button ── */
+          /* ── COLLAPSED - mini button ── */
           <motion.button
             key="collapsed"
             initial={{ opacity: 0, scale: 0.8 }}
@@ -291,6 +296,7 @@ export const MusicPlayer = ({
               setExpanded(true);
             }}
             onMouseEnter={() => soundHover()}
+            aria-label="Open music player"
             className="relative flex items-center gap-3 bg-black border-2 border-white/20 hover:border-p5-red px-4 py-2.5 transition-all group cursor-pointer"
             style={{ clipPath: "polygon(0 0, 100% 0, 96% 100%, 0 100%)" }}
           >
@@ -316,7 +322,7 @@ export const MusicPlayer = ({
                 />
               ))}
             </div>
-            <span className="text-white/50 group-hover:text-white text-[10px] font-black uppercase tracking-widest font-bebas transition-colors">
+            <span className="text-white/70 group-hover:text-white text-[10px] font-black uppercase tracking-widest font-bebas transition-colors">
               {playing ? "NOW PLAYING" : "MUSIC"}
             </span>
           </motion.button>

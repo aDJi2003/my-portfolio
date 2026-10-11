@@ -22,27 +22,12 @@ const config: Config = {
         outfit: ["var(--font-outfit)", "sans-serif"],
       },
       animation: {
-        scanline: "scanline 6s linear infinite",
         "diagonal-slide": "diagonalSlide 20s linear infinite",
-        "pulse-red": "pulseRed 2s ease-in-out infinite",
-        "slash-in": "slashIn 0.6s cubic-bezier(0.77, 0, 0.175, 1) forwards",
       },
       keyframes: {
-        scanline: {
-          "0%": { transform: "translateY(-100%)" },
-          "100%": { transform: "translateY(100vh)" },
-        },
         diagonalSlide: {
           "0%": { backgroundPosition: "0 0" },
           "100%": { backgroundPosition: "80px 80px" },
-        },
-        pulseRed: {
-          "0%, 100%": { opacity: "0.3" },
-          "50%": { opacity: "0.6" },
-        },
-        slashIn: {
-          "0%": { clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" },
-          "100%": { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" },
         },
       },
     },

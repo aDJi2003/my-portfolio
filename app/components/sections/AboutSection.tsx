@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Brain, Cpu, Zap } from "lucide-react";
-import { personalInfo, skills } from "@/app/data/portfolio";
+import { personalInfo, skills, aboutTags, education } from "@/app/data/portfolio";
 import { SectionHeader } from "@/app/components/layout/SectionHeader";
 import { TarotPattern } from "@/app/components/svg/TarotPattern";
 import { P5Star } from "@/app/components/svg/P5Star";
@@ -10,7 +10,7 @@ export const AboutSection = () => (
   <section id="about" className="relative py-32 scroll-mt-20">
     <div className="absolute top-0 left-0 w-full h-32 bg-p5-panel"
       style={{ clipPath: "polygon(0 0, 100% 0, 100% 30%, 0 100%)" }} />
-    <div className="absolute right-8 top-40 opacity-[0.06] pointer-events-none hidden lg:block">
+    <div className="absolute right-8 top-40 opacity-[0.06] pointer-events-none hidden lg:block" aria-hidden="true">
       <TarotPattern className="w-28 h-auto" />
     </div>
     <div className="max-w-6xl mx-auto px-6 relative z-10 pt-16">
@@ -36,9 +36,9 @@ export const AboutSection = () => (
                 </p>
               </div>
             </div>
-            <p className="text-white/50 leading-relaxed mb-6 text-[15px]">{personalInfo.about}</p>
+            <p className="text-white/70 leading-relaxed mb-6 text-[15px]">{personalInfo.about}</p>
             <div className="flex flex-wrap gap-2">
-              {["#GenerativeAI", "#ComputerVision", "#DeepLearning", "#RAG", "#MLOps"].map((tag) => (
+              {aboutTags.map((tag) => (
                 <span key={tag}
                   className="px-3 py-1 bg-p5-red/10 text-p5-red text-xs font-bold tracking-wider border border-p5-red/20 p5-tag">
                   {tag}
@@ -46,15 +46,13 @@ export const AboutSection = () => (
               ))}
             </div>
             <div className="mt-8 pt-6 border-t border-white/10">
-              <div className="flex items-center gap-2 text-white/30 text-xs mb-2 uppercase tracking-[0.15em] font-bold">
+              <div className="flex items-center gap-2 text-white/60 text-xs mb-2 uppercase tracking-[0.15em] font-bold">
                 <span className="w-2 h-2 bg-p5-red"
                   style={{ clipPath: "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)" }} /> EDUCATION
               </div>
-              <h4 className="text-white font-bold">Universitas Gadjah Mada</h4>
-              <p className="text-white/40 text-sm">B.Eng. Information Engineering • GPA: 3.69/4.00</p>
-              <p className="text-white/25 text-xs mt-1">
-                Coursework: AI, Data Engineering, Cloud Computing, Algorithms
-              </p>
+              <h4 className="text-white font-bold">{education.school}</h4>
+              <p className="text-white/70 text-sm">{education.degree}</p>
+              <p className="text-white/60 text-xs mt-1">{education.coursework}</p>
             </div>
           </div>
         </motion.div>
@@ -77,7 +75,7 @@ export const AboutSection = () => (
                   <div className="flex flex-wrap gap-1.5">
                     {group.items.map((item) => (
                       <span key={item}
-                        className="px-2.5 py-1 text-[11px] bg-white/5 text-white/60 font-medium border border-white/10 hover:border-p5-red/50 hover:text-p5-red hover:bg-p5-red/5 transition-all cursor-default">
+                        className="px-2.5 py-1 text-[11px] bg-white/5 text-white/70 font-medium border border-white/10 hover:border-p5-red/50 hover:text-p5-red hover:bg-p5-red/5 transition-all cursor-default">
                         {item}
                       </span>
                     ))}

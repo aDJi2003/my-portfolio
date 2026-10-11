@@ -3,15 +3,21 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════
-   PERSONA 5 — GLOBAL STYLES
+   PERSONA 5 - GLOBAL STYLES
    ═══════════════════════════════════════ */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { overflow-x: hidden; }
 
-* {
-  cursor: none !important;
+/* Hide the native cursor only where the sprite cursor actually runs:
+   a precise pointer. Touch, pen, and reduced-motion users keep their own. */
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    * {
+      cursor: none !important;
+    }
+  }
 }
 
 ::selection {
@@ -26,7 +32,7 @@ body { overflow-x: hidden; }
 ::-webkit-scrollbar-thumb:hover { background: #cc0000; }
 
 /* ═══════════════════════════════════════
-   PERSONA 5 — CLIP PATHS
+   PERSONA 5 - CLIP PATHS
    ═══════════════════════════════════════ */
 
 .p5-cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%); }
@@ -35,14 +41,13 @@ body { overflow-x: hidden; }
 .p5-btn { clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); }
 
 /* ═══════════════════════════════════════
-   PERSONA 5 — TEXT EFFECTS
+   PERSONA 5 - TEXT EFFECTS
    ═══════════════════════════════════════ */
 
 .p5-shadow { text-shadow: 4px 4px 0 rgba(255,0,0,0.15), -1px -1px 0 rgba(255,0,0,0.05); }
-.p5-shadow-hard { text-shadow: 3px 3px 0 #FF0000; }
 
 /* ═══════════════════════════════════════
-   PERSONA 5 — ANIMATED BACKGROUNDS
+   PERSONA 5 - ANIMATED BACKGROUNDS
    ═══════════════════════════════════════ */
 
 .p5-diagonal-stripes {
@@ -72,7 +77,7 @@ body { overflow-x: hidden; }
 }
 
 /* ═══════════════════════════════════════
-   PERSONA 5 — HOVER EFFECTS
+   PERSONA 5 - HOVER EFFECTS
    ═══════════════════════════════════════ */
 
 .p5-hover-flash {
@@ -93,24 +98,6 @@ body { overflow-x: hidden; }
 }
 
 /* ═══════════════════════════════════════
-   PERSONA 5 — BORDER ANIMATIONS
-   ═══════════════════════════════════════ */
-
-.p5-border-glow {
-  position: relative;
-}
-.p5-border-glow::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 2px solid transparent;
-  transition: border-color 0.3s ease;
-}
-.p5-border-glow:hover::before {
-  border-color: rgba(255, 0, 0, 0.5);
-}
-
-/* ═══════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════ */
 
@@ -127,4 +114,37 @@ body { overflow-x: hidden; }
   animation: marquee 6s linear infinite;
   display: inline-flex;
   width: max-content;
+}
+/* ═══════════════════════════════════════
+   REDUCED MOTION - keep the look, drop the movement
+   ═══════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .p5-diagonal-stripes,
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  .p5-hover-flash::after {
+    display: none;
+  }
+}
+
+/* Visible keyboard focus - the P5 red ring reads as part of the design. */
+:focus-visible {
+  outline: 3px solid #ff0000;
+  outline-offset: 2px;
 }

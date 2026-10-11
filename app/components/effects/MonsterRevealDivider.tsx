@@ -10,12 +10,16 @@ export const MonsterRevealDivider = ({
 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const revealed = useRef(false);
   useEffect(() => {
-    if (isInView && onReveal) onReveal();
-  }, [isInView]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!isInView || revealed.current) return;
+    revealed.current = true;
+    onReveal?.();
+  }, [isInView, onReveal]);
   return (
     <div
       ref={ref}
+      aria-hidden="true"
       className="relative w-full overflow-hidden select-none pointer-events-none"
       style={{ height: "400px" }}
     >
@@ -37,8 +41,8 @@ export const MonsterRevealDivider = ({
       >
         <div className="relative w-full h-full">
           <Image
-            src="/dividers/monster.png"
-            alt="section divider"
+            src="/dividers/monster.webp"
+            alt="" aria-hidden="true"
             fill
             className="object-fill"
             sizes="100vw"

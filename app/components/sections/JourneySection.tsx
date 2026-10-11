@@ -11,7 +11,7 @@ export const JourneySection = () => (
     <div className="absolute inset-0 p5-halftone opacity-30" />
     <AnimatedSlashes className="inset-0" />
     <div className="absolute right-0 top-0 bottom-0 w-[220px] pointer-events-none hidden xl:block opacity-10">
-      <Image src="/decorations/zigzag.png" alt="Journey path" fill className="object-contain object-right" />
+      <Image src="/decorations/zigzag.webp" alt="" aria-hidden="true" fill sizes="220px" className="object-contain object-right" />
     </div>
     <div className="max-w-6xl mx-auto px-6 relative z-10">
       <SectionHeader icon={<Briefcase size={24} />}>PALACE INFILTRATION LOG</SectionHeader>
@@ -32,14 +32,14 @@ export const JourneySection = () => (
               <h3 className="text-2xl font-black text-white uppercase tracking-tight group-hover:text-p5-red transition-colors font-bebas">
                 {item.title}
               </h3>
-              <div className="text-sm text-white/35 font-bold mb-3">
-                {item.organization} — {item.location}
+              <div className="text-sm text-white/70 font-bold mb-3">
+                {item.organization} • {item.location}
               </div>
-              <p className="text-white/45 text-sm max-w-2xl leading-relaxed mb-4">{item.desc}</p>
+              <p className="text-white/70 text-sm max-w-2xl leading-relaxed mb-4">{item.desc}</p>
               <div className="flex flex-wrap gap-1.5">
                 {item.tags.map((tag) => (
                   <span key={tag}
-                    className="px-2 py-0.5 text-[10px] bg-p5-red/10 text-p5-red/70 border border-p5-red/15 font-semibold">
+                    className="px-2 py-0.5 text-[10px] bg-p5-red/10 text-p5-red border border-p5-red/15 font-semibold">
                     {tag}
                   </span>
                 ))}

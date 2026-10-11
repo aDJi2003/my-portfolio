@@ -69,12 +69,12 @@ export const useP5Sound = () => {
     } catch {}
   }, []);
 
-  // Efek merobek kertas — noise burst + frekuensi turun cepat
+  // Efek merobek kertas - noise burst + frekuensi turun cepat
   const soundRip = useCallback(() => {
   try {
     const ctx = getCtx();
 
-    // Layer 1: noise utama — gain lebih rendah, fade in lebih smooth
+    // Layer 1: noise utama - gain lebih rendah, fade in lebih smooth
     const bufferSize = ctx.sampleRate * 0.6;
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
@@ -87,7 +87,7 @@ export const useP5Sound = () => {
     const noise = ctx.createBufferSource();
     noise.buffer = buffer;
 
-    // Bandpass — mulai lebih tinggi, turun ke frekuensi kertas
+    // Bandpass - starts high, sweeps down to a paper-like frequency
     const bandpass = ctx.createBiquadFilter();
     bandpass.type = "bandpass";
     bandpass.frequency.setValueAtTime(2000, ctx.currentTime);
@@ -107,7 +107,7 @@ export const useP5Sound = () => {
     noise.start(ctx.currentTime);
     noise.stop(ctx.currentTime + 0.6);
 
-    // Layer 2: crackle halus — gain lebih kecil, delay lebih tersebar
+    // Layer 2: crackle halus - gain lebih kecil, delay lebih tersebar
     [0.05, 0.12, 0.20, 0.30, 0.42].forEach((delay) => {
       const crackBuf = ctx.createBuffer(1, ctx.sampleRate * 0.05, ctx.sampleRate);
       const crackData = crackBuf.getChannelData(0);
@@ -134,7 +134,7 @@ export const useP5Sound = () => {
       crack.stop(ctx.currentTime + delay + 0.05);
     });
 
-    // Layer 3: low thud dihilangkan — ini yang paling mengagetkan
+    // Layer 3: low thud dihilangkan - ini yang paling mengagetkan
     // Diganti dengan subtle low rumble yang sangat pelan
     const rumbleBuf = ctx.createBuffer(1, ctx.sampleRate * 0.3, ctx.sampleRate);
     const rumbleData = rumbleBuf.getChannelData(0);
@@ -166,7 +166,7 @@ export const useP5Sound = () => {
   // SOUND EFFECTS
   // ════════════════════════════════════════
 
-  // Saat Morgana muncul / chat dibuka — swoosh + chord
+  // Saat Morgana muncul / chat dibuka - swoosh + chord
   const soundOpen = useCallback(() => {
     playNoise(0.15, 0.08);
     playTone(320, 0.08, "square", 0.12);
@@ -174,7 +174,7 @@ export const useP5Sound = () => {
     playTone(640, 0.12, "square", 0.08, 0.10);
   }, [playTone, playNoise]);
 
-  // Saat chat ditutup — reverse swoosh
+  // Saat chat ditutup - reverse swoosh
   const soundClose = useCallback(() => {
     playNoise(0.12, 0.06);
     playTone(480, 0.07, "square", 0.10);
@@ -182,38 +182,38 @@ export const useP5Sound = () => {
     playTone(200, 0.10, "square", 0.06, 0.10);
   }, [playTone, playNoise]);
 
-  // Saat hover link/button — single blip khas menu P5
+  // Saat hover link/button - single blip khas menu P5
   const soundHover = useCallback(() => {
     playTone(880, 0.04, "square", 0.06);
   }, [playTone]);
 
-  // Saat klik/select — konfirmasi P5
+  // Saat klik/select - konfirmasi P5
   const soundSelect = useCallback(() => {
     playTone(660, 0.05, "square", 0.10);
     playTone(880, 0.08, "square", 0.08, 0.05);
   }, [playTone]);
 
-  // Saat kirim pesan — "whoosh" kecil
+  // Saat kirim pesan - "whoosh" kecil
   const soundSend = useCallback(() => {
     playNoise(0.08, 0.07);
     playTone(520, 0.06, "sine", 0.10);
     playTone(780, 0.10, "sine", 0.07, 0.06);
   }, [playTone, playNoise]);
 
-  // Saat pesan Morgana muncul — text blip khas RPG dialog
+  // Saat pesan Morgana muncul - text blip khas RPG dialog
   const soundReceive = useCallback(() => {
     playTone(440, 0.04, "square", 0.07);
     playTone(520, 0.04, "square", 0.05, 0.04);
   }, [playTone]);
 
-  // Saat mengetik — blip kecil per karakter
+  // Saat mengetik - blip kecil per karakter
   const soundType = useCallback(() => {
     const freqs = [440, 480, 520, 560];
     const freq = freqs[Math.floor(Math.random() * freqs.length)];
     playTone(freq, 0.03, "square", 0.04);
   }, [playTone]);
 
-  // Saat error — descending tone
+  // Saat error - descending tone
   const soundError = useCallback(() => {
     playTone(300, 0.10, "sawtooth", 0.10);
     playTone(220, 0.15, "sawtooth", 0.08, 0.10);

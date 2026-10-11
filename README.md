@@ -4,10 +4,10 @@
 
 A Persona 5-themed personal portfolio website built for **Adji Dharmawan Indrianto**, an AI Engineer specializing in Generative AI, Computer Vision, and predictive modeling.
 
-![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38bdf8?style=flat-square&logo=tailwindcss)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-ff0055?style=flat-square&logo=framer)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-ff0055?style=flat-square&logo=framer)
 ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?style=flat-square&logo=vercel)
 
 ---
@@ -24,6 +24,8 @@ A Persona 5-themed personal portfolio website built for **Adji Dharmawan Indrian
 - **Certificate Modal** — Clickable certification cards with full-screen image preview
 - **Award Modal** — Clickable battle result cards with image popup
 - **Responsive Design** — Mobile-friendly with animated hamburger menu
+- **Accessible by default** — respects `prefers-reduced-motion`, keyboard-navigable modals, labelled controls, skip link
+- **Generated OG image** — `app/opengraph-image.tsx` renders the link preview at build time, no asset to maintain
 
 ---
 
@@ -65,7 +67,8 @@ app/
 │       ├── MorganaMascot.tsx
 │       └── MusicPlayer.tsx
 ├── data/
-│   └── portfolio.ts      # All content data (projects, skills, journey, etc.)
+│   ├── portfolio.ts      # All content data (projects, skills, journey, etc.)
+│   └── morgana-prompt.ts # Chatbot system prompt, generated from portfolio.ts
 ├── hooks/
 │   ├── useHoverSound.ts  # Per-element hover sound helper
 │   └── useP5Sound.ts     # Web Audio API sound effects
@@ -73,8 +76,17 @@ app/
 │   └── chat/
 │       └── route.ts      # Claude API proxy route
 ├── globals.css
-├── layout.tsx
+├── layout.tsx            # Metadata + JSON-LD Person schema
+├── opengraph-image.tsx   # Generated social preview
+├── robots.ts
+├── sitemap.ts
+├── not-found.tsx
+├── error.tsx
 └── page.tsx              # Main page — composes all sections
+
+scripts/
+├── optimize-images.mjs   # Re-encode public/ images to WebP (npm run optimize:images)
+└── check-assets.mjs      # Fails while the placeholder CV is still in place
 
 public/
 ├── audio/                # Background music
@@ -85,6 +97,7 @@ public/
 ├── awards/               # Award photos
 ├── certs/                # Certificate images
 ├── logos/                # Issuer logos
+├── cv/                   # Downloadable CV (see checklist below)
 └── projects/             # Project screenshots
 ```
 
@@ -138,11 +151,11 @@ npm start
 
 | Technology | Purpose |
 |---|---|
-| **Next.js 15** | React framework with App Router |
+| **Next.js 16** | React framework with App Router |
 | **TypeScript** | Type safety |
 | **Tailwind CSS** | Utility-first styling |
 | **Framer Motion** | Animations & transitions |
-| **Claude API** | Morgana AI chatbot (via Anthropic) |
+| **Claude API** | Morgana AI chatbot — `@anthropic-ai/sdk`, model `claude-haiku-4-5`, streamed |
 | **Web Audio API** | Synthesized sound effects |
 | **Lucide React** | Icon library |
 
@@ -150,9 +163,22 @@ npm start
 
 ## 🤖 Morgana Chatbot
 
-The chatbot is powered by **Claude Sonnet** via Anthropic's API. It answers questions about Adji's skills, projects, experience, and availability — in character as Morgana from Persona 5.
+The chatbot runs on **Claude Haiku 4.5** through the official `@anthropic-ai/sdk`, in character as Morgana from Persona 5.
 
-The API key is kept secure server-side via a Next.js API route (`/app/api/chat/route.ts`), so it is never exposed to the browser.
+Everything it knows is generated from `app/data/portfolio.ts` by
+`buildMorganaSystemPrompt()` (`app/data/morgana-prompt.ts`) — edit the data file
+and the site and the chatbot stay in sync. Never hardcode facts in the prompt.
+
+The route (`app/api/chat/route.ts`) is a public endpoint that spends real API
+credit, so it:
+
+- throttles per IP (8/min, 40/hour, best effort — swap in Vercel KV for real traffic)
+- validates the request shape and caps history at 20 messages / 1000 chars each
+- caches the system prompt prefix (`cache_control: ephemeral`)
+- streams the reply token by token
+- never forwards the upstream error payload to the browser
+
+The API key stays server-side and is never exposed to the client.
 
 ---
 
@@ -167,6 +193,32 @@ public/audio/bgm.mp3
 Music plays automatically after the first user interaction (browser autoplay policy). The player supports play/pause, seek, and volume control.
 
 ---
+
+## ✅ Before deploying
+
+```bash
+npm run check:assets   # fails while public/cv/*.pdf is still the placeholder
+npm run lint
+npm run build
+```
+
+- [ ] Replace `public/cv/cv-adji-dharmawan-indrianto.pdf` with the real CV
+      (same filename — no code change needed). To hide the Download CV buttons
+      entirely, set `personalInfo.cvUrl` to `""`.
+- [ ] Add `verifyUrl` to entries in `certifications` when a public credential
+      link exists; without it the card simply shows the certificate image.
+
+## 🖼️ Images
+
+Everything under `public/` is WebP, generated by:
+
+```bash
+npm run optimize:images
+```
+
+Drop a new PNG/JPG into the relevant folder, run the script, reference the
+`.webp`, then delete the original. Keep the source images out of git once the
+WebP is verified — the originals used to account for ~63 MB of this repo.
 
 ## 📝 Updating Content
 

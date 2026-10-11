@@ -12,14 +12,15 @@ export const PublicationsSection = () => (
     <AnimatedSlashes className="inset-0" />
     <div className="max-w-6xl mx-auto px-6 relative z-10">
       <SectionHeader icon={<PenTool size={24} />}>FIELD NOTES</SectionHeader>
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {publications.map((pub, i) => (
           <motion.a key={i} href={pub.link} target="_blank" rel="noopener noreferrer"
             initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.5 }}
             className="group relative bg-p5-panel p-6 border border-white/5 hover:border-p5-red/40 transition-all overflow-hidden p5-cut p5-hover-flash">
             <div className="relative w-full h-36 mb-4 overflow-hidden bg-p5-panel-light">
-              <Image src={pub.image} alt={pub.title} fill
+              <Image src={pub.image} alt="" aria-hidden="true" fill
+                sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-60" />
               <div className="absolute inset-0 bg-gradient-to-t from-p5-panel to-transparent" />
             </div>
@@ -28,15 +29,15 @@ export const PublicationsSection = () => (
                 <BookOpen size={14} className="text-p5-red" />
                 <span className="text-[10px] text-p5-red font-bold uppercase tracking-wider">{pub.platform}</span>
               </div>
-              <span className="text-[10px] text-white/25 font-medium">{pub.date}</span>
+              <span className="text-[10px] text-white/60 font-medium">{pub.date}</span>
             </div>
             <h3 className="text-base font-black text-white uppercase mb-3 group-hover:text-p5-red transition-colors font-bebas tracking-wide leading-snug">
               {pub.title}
             </h3>
-            <p className="text-white/35 text-sm leading-relaxed mb-5 line-clamp-3">{pub.desc}</p>
+            <p className="text-white/65 text-sm leading-relaxed mb-5 line-clamp-3">{pub.desc}</p>
             <div className="flex items-center justify-between mt-auto">
-              <span className="text-[10px] text-white/20 font-medium">{pub.readTime}</span>
-              <div className="flex items-center gap-1 text-white/20 group-hover:text-p5-red transition-colors">
+              <span className="text-[10px] text-white/60 font-medium">{pub.readTime}</span>
+              <div className="flex items-center gap-1 text-white/60 group-hover:text-p5-red transition-colors">
                 <span className="text-[10px] font-bold uppercase tracking-wider">Read</span>
                 <ArrowUpRight size={12} />
               </div>
@@ -48,7 +49,7 @@ export const PublicationsSection = () => (
       <motion.div className="mt-10 text-center"
         initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
         <a href={personalInfo.socials.medium} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 px-8 py-4 border-2 border-p5-red/30 text-white/60 hover:text-white hover:border-p5-red hover:bg-p5-red/5 transition-all font-bold uppercase tracking-wider text-sm group p5-btn">
+          className="inline-flex items-center gap-3 px-8 py-4 border-2 border-p5-red/30 text-white/80 hover:text-white hover:border-p5-red hover:bg-p5-red/5 transition-all font-bold uppercase tracking-wider text-sm group p5-btn">
           <BookOpen size={20} className="group-hover:text-p5-red transition-colors" />
           Read More on Medium
           <ArrowUpRight size={16} className="group-hover:text-p5-red transition-colors" />

@@ -8,7 +8,6 @@ import { ValueIcon } from "@/app/components/layout/ValueIcon";
 export const ValueSection = () => (
   <section className="relative py-24 overflow-hidden">
     <div className="absolute inset-0 p5-halftone opacity-20" />
-    {/* Shin — pojok kiri bawah */}
     <div className="max-w-6xl mx-auto px-6 relative z-10">
       <SectionHeader icon={<Rocket size={24} />}>
         WHAT I BRING TO THE TABLE
@@ -37,7 +36,7 @@ export const ValueSection = () => (
             <h3 className="text-lg font-black text-white uppercase tracking-wide mb-3 font-bebas">
               {prop.title}
             </h3>
-            <p className="text-white/40 text-sm leading-relaxed mb-5">
+            <p className="text-white/70 text-sm leading-relaxed mb-5">
               {prop.desc}
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-p5-red/10 border border-p5-red/20">

@@ -4,6 +4,10 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
+/** Kept in sync with the limits enforced in app/api/chat/route.ts. */
+const MAX_INPUT_CHARS = 1000;
+const MAX_HISTORY = 20;
+
 export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, soundError, soundType }: {
   soundOpen: () => void;
   soundClose: () => void;
@@ -16,7 +20,7 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
   const [messages, setMessages] = useState<{ role: "user" | "assistant"; content: string }[]>([
     {
       role: "assistant",
-      content: "Yo! I'm Morgana — Adji's navigator. Ask me anything about him: his skills, projects, experience, or how to work with him. Let's go!"
+      content: "Yo! I'm Morgana, Adji's navigator. Ask me anything about him: his skills, projects, experience, or how to work with him. Let's go!"
     }
   ]);
   const [input, setInput] = useState("");
@@ -30,31 +34,53 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
   const sendMessage = async () => {
     if (!input.trim() || loading) return;
     soundSend();
-    const userMsg = input.trim();
+    const userMsg = input.trim().slice(0, MAX_INPUT_CHARS);
     setInput("");
-    setMessages(prev => [...prev, { role: "user", content: userMsg }]);
+    const history = [...messages, { role: "user" as const, content: userMsg }];
+    setMessages(history);
     setLoading(true);
+
+    const replaceLast = (content: string) =>
+      setMessages(prev => {
+        const next = [...prev];
+        next[next.length - 1] = { role: "assistant", content };
+        return next;
+      });
 
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: messages
-            .concat({ role: "user", content: userMsg })
-            .map(m => ({ role: m.role, content: m.content })),
-        }),
+        // Only the tail of the conversation is sent - history is not unbounded.
+        body: JSON.stringify({ messages: history.slice(-MAX_HISTORY) }),
       });
 
-      if (!response.ok) throw new Error("Network error");
+      if (!response.ok || !response.body) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error ?? "");
+      }
 
-      const data = await response.json();
-      const reply = data.content?.[0]?.text ?? "...my signal got cut. Try again!";
       soundReceive();
-      setMessages(prev => [...prev, { role: "assistant", content: reply }]);
-    } catch {
+      setLoading(false);
+      setMessages(prev => [...prev, { role: "assistant", content: "" }]);
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let reply = "";
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        reply += decoder.decode(value, { stream: true });
+        replaceLast(reply);
+      }
+      if (!reply.trim()) replaceLast("...my signal got cut. Try again!");
+    } catch (err) {
       soundError();
-      setMessages(prev => [...prev, { role: "assistant", content: "Transmission error! Even I have bad days. Try again." }]);
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : "Transmission error! Even I have bad days. Try again.";
+      setMessages(prev => [...prev, { role: "assistant", content: message }]);
     } finally {
       setLoading(false);
     }
@@ -82,7 +108,7 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
                   className="w-[340px] md:w-[400px] flex flex-col"
                   style={{ height: "480px" }}
                 >
-                  {/* ── HEADER — trapesium P5 style ── */}
+                  {/* ── HEADER - P5 trapezoid ── */}
                   <div className="relative flex-shrink-0" style={{ height: "56px" }}>
                     <div className="absolute inset-0 bg-p5-red"
                       style={{ clipPath: "polygon(0 0, 100% 0, 96% 100%, 0 100%)" }} />
@@ -92,7 +118,7 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
                           style={{ clipPath: "polygon(10% 0, 100% 0, 100% 100%, 10% 100%, 0 50%)" }} />
                         <div className="absolute inset-[2px] overflow-hidden"
                           style={{ clipPath: "polygon(10% 0, 100% 0, 100% 100%, 10% 100%, 0 50%)" }}>
-                          <Image src="/characters/morgana.png" alt="Morgana" fill className="object-contain scale-110" />
+                          <Image src="/characters/morgana.webp" alt="Morgana" fill className="object-contain scale-110" />
                         </div>
                       </div>
                       <div>
@@ -106,6 +132,7 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
                     </div>
                     <button
                       onClick={() => { soundClose(); setPhase("peek"); }}
+                      aria-label="Close chat"
                       className="absolute top-[30%] right-6 text-white/70 hover:text-white transition-colors cursor-pointer z-20 p-1"
                     >
                       <X size={14} />
@@ -121,6 +148,9 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
                   <div
                     className="flex-1 overflow-y-auto bg-black border-l-2 border-r-2 border-white/10"
                     style={{ scrollbarWidth: "none" }}
+                    role="log"
+                    aria-live="polite"
+                    aria-label="Conversation with Morgana"
                   >
                     <div className="p-3 space-y-0">
                       {messages.map((msg, i) => (
@@ -191,8 +221,8 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
                   {/* ── SUGGESTED QUESTIONS ── */}
                   {messages.length === 1 && (
                     <div className="bg-black border-l-2 border-r-2 border-white/10 px-3 pb-2 flex flex-wrap gap-1.5 flex-shrink-0">
-                      <div className="w-full text-[8px] text-white/30 uppercase tracking-widest font-bold mb-1">
-                        — Quick Ask —
+                      <div className="w-full text-[8px] text-white/60 uppercase tracking-widest font-bold mb-1">
+                        • Quick Ask •
                       </div>
                       {["What can Adji do?", "Show me his projects", "Is he available?"].map(q => (
                         <button key={q} onClick={() => setInput(q)}
@@ -210,31 +240,39 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
                       <div className="w-8 bg-p5-red" />
                       <div className="flex-1 bg-white" />
                     </div>
-                    <div className="bg-black border-l-2 border-r-2 border-b-2 border-white/10 p-3 flex gap-2">
+                    <form
+                      onSubmit={e => { e.preventDefault(); sendMessage(); }}
+                      className="bg-black border-l-2 border-r-2 border-b-2 border-white/10 p-3 flex gap-2"
+                    >
                       <div className="flex items-center flex-shrink-0">
                         <motion.div className="w-2 h-4 bg-p5-red"
                           animate={{ opacity: [1, 0, 1] }}
                           transition={{ duration: 1, repeat: Infinity }} />
                       </div>
+                      <label htmlFor="morgana-input" className="sr-only">
+                        Ask Morgana about Adji
+                      </label>
                       <input
+                        id="morgana-input"
                         value={input}
+                        maxLength={MAX_INPUT_CHARS}
                         onChange={e => {
                           setInput(e.target.value);
                           if (e.target.value.length > input.length) soundType();
                         }}
-                        onKeyDown={e => e.key === "Enter" && sendMessage()}
                         placeholder="Ask about Adji..."
-                        className="flex-1 bg-transparent text-white text-xs placeholder-white/20 outline-none font-medium tracking-wide"
+                        className="flex-1 bg-transparent text-white text-xs placeholder-white/40 outline-none font-medium tracking-wide"
                       />
                       <button
-                        onClick={sendMessage}
+                        type="submit"
+                        aria-label="Send message"
                         disabled={loading || !input.trim()}
                         className="px-4 py-1.5 bg-p5-red text-white text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-p5-red transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex-shrink-0"
                         style={{ clipPath: "polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%)" }}
                       >
-                        ▶
+                        <span aria-hidden="true">▶</span>
                       </button>
-                    </div>
+                    </form>
                     <div className="absolute bottom-0 right-0 w-8 h-1 bg-p5-red" />
                   </div>
                 </motion.div>
@@ -267,6 +305,8 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
                   else { soundOpen(); setPhase("open"); }
                 }}
                 className="w-16 h-16 relative cursor-pointer"
+                aria-label={phase === "open" ? "Close Morgana chat" : "Open Morgana chat"}
+                aria-expanded={phase === "open"}
                 animate={{ rotate: phase === "open" ? 0 : [-3, 3, -3] }}
                 transition={phase === "open"
                   ? { duration: 0.4 }
@@ -275,8 +315,9 @@ export const MorganaMascot = ({ soundOpen, soundClose, soundSend, soundReceive, 
                 whileTap={{ scale: 0.95 }}
               >
                 <Image
-                  src="/characters/morgana.png"
-                  alt="Morgana"
+                  src="/characters/morgana.webp"
+                  alt=""
+                  aria-hidden="true"
                   fill
                   className="object-contain drop-shadow-[0_0_12px_rgba(255,0,0,0.5)]"
                 />
